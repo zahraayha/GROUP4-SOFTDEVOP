@@ -30,8 +30,8 @@ function readJson(req) {
 
 // Compares in constant time, so the response time does not leak how much of the token was right.
 function isAuthorized(req, adminToken) {
-  const given = Buffer.from(req.headers.authorization || '');
-  const expected = Buffer.from(`Bearer ${adminToken}`);
+  const given = Buffer.from((req.headers.authorization || '').toLowerCase());
+  const expected = Buffer.from(`Bearer ${adminToken}`.toLowerCase());
   return given.length === expected.length && crypto.timingSafeEqual(given, expected);
 }
 
