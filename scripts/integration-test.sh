@@ -36,6 +36,13 @@ check "POST /posts with wrong token" 401 \
     -d '{"title":"Wrong token"}' \
     "$BASE_URL/posts")"
 
+check "POST /posts with uppercased token" 401 \
+  "$(status -X POST \
+    -H "Authorization: Bearer $(printf '%s' "$TOKEN" | tr '[:lower:]' '[:upper:]')" \
+    -H 'Content-Type: application/json' \
+    -d '{"title":"Wrong case"}' \
+    "$BASE_URL/posts")"
+
 check "POST /posts with token" 201 \
   "$(status -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
     -d '{"title":"Hello from CI"}' "$BASE_URL/posts")"
