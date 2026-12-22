@@ -94,3 +94,8 @@ test('POST /posts with a very long title is rejected', async () => {
     error: 'title is too long'
   });
 });
+
+test('POST /posts with the token in a different letter case is rejected', async () => {
+  const res = await createPost({ title: 'Wrong case' }, `Bearer ${TOKEN.toUpperCase()}`);
+  assert.equal(res.status, 401);
+});
